@@ -5,7 +5,7 @@ Built on [nanoGPT](https://github.com/karpathy/nanoGPT) ([original README](READM
 This repo uses nanoGPT to study how a GPT is trained and to measure four things
 directly: what fused attention buys over standard attention, how training
 scales across GPUs, how loss scales with model size, and how sensitive training
-is to the learning rate. Everything ran on Colab and Kaggle Tesla T4 GPUs.
+is to the learning rate. Everything ran on Tesla T4 GPUs.
 
 ## Results at a glance
 
