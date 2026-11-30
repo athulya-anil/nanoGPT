@@ -1,0 +1,11 @@
+attention,seq_len,ms_per_step,peak_mem_mb,tokens_per_sec
+manual,256,4.22,89.8,485744
+fused,256,2.47,68.5,828174
+manual,512,11.06,249.6,370467
+fused,512,5.27,99.3,776517
+manual,1024,30.45,857.9,268996
+fused,1024,11.31,171.7,724203
+manual,2048,109.45,3231.4,149690
+fused,2048,32.2,316.4,508745
+manual,4096,OOM,OOM,OOM
+fused,4096,103.39,605.6,316933
