@@ -1,9 +1,6 @@
 # nanoGPT Experiments: Attention, DDP, and Scaling
 
-> **Built on [Andrej Karpathy's nanoGPT](https://github.com/karpathy/nanoGPT).**
-> The GPT model (`model.py`) and training loop (`train.py`) are his. This repo adds
-> the experiments, benchmarks, and results below. His original README is kept in
-> [README_original.md](README_original.md).
+Built on [nanoGPT](https://github.com/karpathy/nanoGPT) ([original README](README_original.md)).
 
 I used nanoGPT to study how a GPT is trained and to measure four things
 directly: what fused attention buys over standard attention, how training
@@ -142,8 +139,3 @@ python plot_experiments.py
 ```
 
 On a T4, use `--dtype=float16`; T4s do not support bfloat16.
-
-## Acknowledgements
-
-[nanoGPT](https://github.com/karpathy/nanoGPT) by Andrej Karpathy (MIT license),
-which provides the GPT-2 model, training loop, and data preparation scripts used here.
