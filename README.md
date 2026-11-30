@@ -20,7 +20,7 @@ is to the learning rate. Everything ran on Tesla T4 GPUs.
 
 | File | Purpose |
 |---|---|
-| `model.py`, `train.py` | `use_flash` switch to choose standard (manual) attention or fused SDPA attention |
+| `model.py`, `train.py` | `use_flash` switch to choose standard attention or fused SDPA attention |
 | `test_attention.py` | Checks that both attention paths give the same output and that attention is causal |
 | `bench_attention.py` | Times and measures peak memory of both attention paths across sequence lengths |
 | `experiments.py` | Runs the model-size and learning-rate experiments via `torchrun` and logs eval losses to CSV |
@@ -71,7 +71,7 @@ only the number of GPUs changes.
 - It falls short of 2× because gradients are all-reduced across GPUs every step
   over PCIe, and a small model has little compute to hide that communication behind.
 
-Details: [results/ddp_notes.md](results/ddp_notes.md)
+Full results: [results/ddp_notes.md](results/ddp_notes.md)
 
 ## 3. Scaling with model size
 
@@ -109,7 +109,7 @@ Details: [results/ddp_notes.md](results/ddp_notes.md)
   experiments and scored 1.4825 and 1.4866, so differences under ~0.005 are
   run-to-run noise. The 3e-3 vs 1e-3 gap (0.02) is above it.
 
-Details: [results/experiments_notes.md](results/experiments_notes.md)
+Full results: [results/experiments_notes.md](results/experiments_notes.md)
 
 ---
 
