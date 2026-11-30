@@ -43,9 +43,11 @@ def plot_scaling(runs: dict[str, list[dict]], png_path: Path) -> None:
     fig, ax = plt.subplots(figsize=(7, 4.5))
     ax.plot([p[0] for p in points], [p[1] for p in points], color=SERIES_COLORS[0],
             linewidth=2, marker="o", markersize=8)
-    for params_m, loss, name in points:
+    for i, (params_m, loss, name) in enumerate(points):
+        is_below = i % 2 == 1  # alternate above/below so neighbouring labels don't collide
         ax.annotate(f"{name}\n{params_m:g}M, {loss:.3f}", (params_m, loss), textcoords="offset points",
-                    xytext=(0, 10), ha="center", fontsize=8, color=TEXT_COLOR)
+                    xytext=(0, -12 if is_below else 10), va="top" if is_below else "bottom",
+                    ha="center", fontsize=8, color=TEXT_COLOR)
     ax.set_xscale("log")
     ax.get_xaxis().set_major_formatter(matplotlib.ticker.FuncFormatter(lambda v, _: f"{v:g}M"))
     style_axes(ax, "Best validation loss vs model size (shakespeare_char, 1000 iters)",
