@@ -2,10 +2,10 @@
 
 Built on [nanoGPT](https://github.com/karpathy/nanoGPT) ([original README](README_original.md)).
 
-I used nanoGPT to study how a GPT is trained and to measure four things
+This repo uses nanoGPT to study how a GPT is trained and to measure four things
 directly: what fused attention buys over standard attention, how training
 scales across GPUs, how loss scales with model size, and how sensitive training
-is to the learning rate. Everything ran on free Colab and Kaggle Tesla T4 GPUs.
+is to the learning rate. Everything ran on Colab and Kaggle Tesla T4 GPUs.
 
 ## Results at a glance
 
@@ -16,7 +16,7 @@ is to the learning rate. Everything ran on free Colab and Kaggle Tesla T4 GPUs.
 | Model size, 0.1M → 25M params | Val loss **2.40 → 1.47**, plateauing as the model starts to overfit the small dataset |
 | Learning-rate sweep | U-shaped; best at **3e-3** (val loss 1.466) |
 
-## What I added
+## What this repo adds
 
 | File | Purpose |
 |---|---|
@@ -115,7 +115,7 @@ Details: [results/experiments_notes.md](results/experiments_notes.md)
 
 ## Reproduce
 
-Requires an NVIDIA GPU (free Colab or Kaggle T4 works) and PyTorch 2.x.
+Requires an NVIDIA GPU (a Colab or Kaggle T4 works) and PyTorch 2.x.
 
 ```bash
 git clone https://github.com/athulya-anil/nanoGPT.git
